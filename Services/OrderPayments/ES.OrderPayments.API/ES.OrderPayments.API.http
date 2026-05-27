@@ -1,0 +1,64 @@
+### Valid webhook
+POST http://localhost:5027/api/v1/webhooks/generate-test-signatures
+Content-Type: application/json
+
+{
+  "paymentId": "pay_123",
+  "orderId": "ord_1001",
+  "amount": 199.99,
+  "currency": "PLN",
+  "status": "Confirmed",
+  "providerTimestampUtc": "2026-05-05T10:15:00Z",
+  "signature": "fe6dc3c4dfefe4d00e3a7502fe2f24d2fe4730c2fb324f6a27b0f349b461bd15"
+}
+
+### Duplicate webhook
+POST http://localhost:5027/api/v1/webhooks/payment-confirmed
+Content-Type: application/json
+
+{
+  "paymentId": "pay_123",
+  "orderId": "ord_1001",
+  "amount": 199.99,
+  "currency": "PLN",
+  "status": "Succeeded",
+  "providerTimestampUtc": "2026-05-05T10:15:00Z",
+  "signature": "fe6dc3c4dfefe4d00e3a7502fe2f24d2fe4730c2fb324f6a27b0f349b461bd15"
+}
+
+### Invalid signature
+POST http://localhost:5027/api/v1/webhooks/payment-confirmed
+Content-Type: application/json
+
+{
+  "paymentId": "pay_123",
+  "orderId": "ord_1001",
+  "amount": 199.99,
+  "currency": "PLN",
+  "status": "Succeeded",
+  "providerTimestampUtc": "2026-05-05T10:15:00Z",
+  "signature": "invalid-signature"
+}
+
+### Amount mismatch
+POST http://localhost:5027/api/v1/webhooks/payment-confirmed
+Content-Type: application/json
+
+{
+  "paymentId": "pay_999",
+  "orderId": "ord_1002",
+  "amount": 99.99,
+  "currency": "PLN",
+  "status": "Succeeded",
+  "providerTimestampUtc": "2026-05-05T10:20:00Z",
+  "signature": "088bdd2f360e9c408938bd56734eaedbbe8627f01a22287efee547dd44a3605b"
+}
+
+### Order status
+GET http://localhost:5027/api/v1/orders/ord_1001
+
+### Pending outbox
+GET http://localhost:5027/api/v1/outbox/pending
+
+### Generate signature
+GET http://localhost:5027/api/v1/webhooks/generate-test-signatures

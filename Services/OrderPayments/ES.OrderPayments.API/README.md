@@ -25,3 +25,13 @@ Aplikacja startuje na `http://localhost:5027`.
 ## Testowanie
 
 Plik `ES.OrderPayments.API.http` zawiera scenariusze testowe .
+ 
+## Co bym dodał?
+
+Projekt robiony 'trochę na szybko', więc brakuje kilku elementów:
+- Testy jednostkowe i integracyjne są niepełne
+- Brakuje logowania (np. Serilog) i monitoringu
+- CQRS
+- Rozdzielenie logiki, rozdzielenie odpowiedzialności z serwisu WebhookProcessingService
+- Pewnie przydałby sie background proces do obsługi Outboxa i retry mechanizmu dla nieudanych eventów
+- Obsługe konteneryzacji (Dockerfile) i pełne wsparcie do uruchamiania środowiska dev (docker-compose)

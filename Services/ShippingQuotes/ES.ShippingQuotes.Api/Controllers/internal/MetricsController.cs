@@ -6,7 +6,7 @@ using ES.ShippingQuotes.Api.Services.Interfaces;
 namespace ES.ShippingQuotes.Api.Controllers.v1;
 
 [ApiController]
-[Route("api/v1/metrics")]
+[Route("internal/metrics")]
 public class MetricsController : ControllerBase
 {
     private readonly IMetricsService _metricsService;

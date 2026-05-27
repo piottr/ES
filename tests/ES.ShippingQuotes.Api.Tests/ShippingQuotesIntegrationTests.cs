@@ -67,7 +67,7 @@ public class ShippingQuotesIntegrationTests : IAsyncLifetime
         Assert.Equal("PLN", quote.Currency);
         Assert.Equal(15.50m, quote.GrossAmount);
 
-        var metricsResponse = await _client.GetAsync("/api/v1/metrics");
+        var metricsResponse = await _client.GetAsync("/internal/metrics");
         var metrics = await metricsResponse.Content.ReadFromJsonAsync<MetricsDto>();
         Assert.NotNull(metrics);
         Assert.Equal(1, metrics.TotalRequests);
@@ -93,7 +93,7 @@ public class ShippingQuotesIntegrationTests : IAsyncLifetime
         Assert.NotNull(quote);
         Assert.Equal("cache", quote.Source);
 
-        var metricsResponse = await _client.GetAsync("/api/v1/metrics");
+        var metricsResponse = await _client.GetAsync("/internal/metrics");
         var metrics = await metricsResponse.Content.ReadFromJsonAsync<MetricsDto>();
         Assert.NotNull(metrics);
         Assert.Equal(2, metrics.TotalRequests);
@@ -112,7 +112,7 @@ public class ShippingQuotesIntegrationTests : IAsyncLifetime
 
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
 
-        var metricsResponse = await _client.GetAsync("/api/v1/metrics");
+        var metricsResponse = await _client.GetAsync("/internal/metrics");
         var metrics = await metricsResponse.Content.ReadFromJsonAsync<MetricsDto>();
         Assert.NotNull(metrics);
         Assert.Equal(1, metrics.TotalRequests);

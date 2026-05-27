@@ -1,0 +1,31 @@
+### Get standard quote (Poland, 1.5kg, standard) - first time = cache miss
+GET http://localhost:5028/api/v1/shipping-quotes?country=PL&weightGrams=1500&service=standard
+X-Correlation-ID: http-manual-test-correlation-123
+
+### Get standard quote (Poland, 1.5kg, standard) - second time = cache hit
+GET http://localhost:5028/api/v1/shipping-quotes?country=PL&weightGrams=1500&service=standard
+X-Correlation-ID: http-manual-test-correlation-123
+
+### Get standard quote (Germany, 500g, express)
+GET http://localhost:5028/api/v1/shipping-quotes?country=DE&weightGrams=500&service=express
+
+### Get timeout quote (triggers Polly 1s timeout and retries)
+GET http://localhost:5028/api/v1/shipping-quotes?country=TIMEOUT&weightGrams=1000&service=standard
+
+### Get failing quote (triggers partner 503 FAIL)
+GET http://localhost:5028/api/v1/shipping-quotes?country=FAIL&weightGrams=1000&service=standard
+
+### Get too heavy package quote (triggers 400 Bad Request)
+GET http://localhost:5028/api/v1/shipping-quotes?country=PL&weightGrams=35000&service=standard
+
+### Get metrics
+GET http://localhost:5028/internal/metrics
+
+### Invalidate specific cache key
+POST http://localhost:5028/internal/cache/invalidate?key=quote:pl:1500:standard
+
+### Invalidate entire cache
+POST http://localhost:5028/internal/cache/invalidate
+Content-Type: application/json
+
+{}

@@ -3,8 +3,12 @@
   <Folder Name="/Services/OrderPayments/">
     <Project Path="Services/OrderPayments/ES.OrderPayments.API/ES.OrderPayments.API.csproj" Id="027588fc-0e2a-45d0-af1d-6609f4aa3025" />
   </Folder>
+  <Folder Name="/Services/ShippingQuotes/">
+    <Project Path="Services/ShippingQuotes/ES.ShippingQuotes.Api/ES.ShippingQuotes.Api.csproj" />
+  </Folder>
   <Folder Name="/Shared/" />
   <Folder Name="/Tests/">
     <Project Path="tests/ES.OrderPayments.API.Tests/ES.OrderPayments.API.Tests.csproj" />
+    <Project Path="tests/ES.ShippingQuotes.Api.Tests/ES.ShippingQuotes.Api.Tests.csproj" />
   </Folder>
 </Solution>
